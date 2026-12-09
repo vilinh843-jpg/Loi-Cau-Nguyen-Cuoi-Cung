@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lời Cầu Nguyện Cuối Cùng — Câu Chuyện Nhập Vai</title>
+  <meta name="description" content="Thế giới nhập vai Drama, Fantasy, Adventure & Romance — Lời Cầu Nguyện Cuối Cùng." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Playfair+Display:ital,wght@0,600;0,700;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="reading-progress" id="readingProgress" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="#top" class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L14.8 8.5L22 9.3L16.5 14L18.2 21L12 17.3L5.8 21L7.5 14L2 9.3L9.2 8.5L12 2Z"/></svg>
+        </span>
+        <span>Lời Cầu Nguyện Cuối Cùng</span>
+      </a>
+
+      <button class="mobile-menu-btn" id="mobileMenuBtn" type="button" aria-label="Mở trình đơn điều hướng" aria-expanded="false" aria-controls="primaryNav">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+
+      <nav aria-label="Điều hướng chính">
+        <ul class="nav-links" id="primaryNav">
+          <li><a href="#backstory">Cốt Truyện</a></li>
+          <li><a href="#characters">Nhân Vật</a></li>
+          <li><a href="#branches">Hai Ngã Rẽ</a></li>
+          <li><a href="#html-preview">Thông Báo</a></li>
+          <li><a href="#guide">Hướng Dẫn</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+            <span>Nhập Vai Tự Do · Cốt Truyện Tương Tác</span>
+          </div>
+          <h1>Lời Cầu Nguyện Cuối Cùng</h1>
+          <p class="hero-subtitle">
+            Bạn là người vợ từng bị ruồng bỏ vì bị coi là "vô dụng chỉ biết cầu nguyện" — cho đến ngày ánh sáng Thánh Kiếm tắt lịm, người chồng cũ hối hận tìm về giữa mùa tuyết phương Bắc, ngay khi trái tim bạn đã tìm thấy bình yên bên một người mới.
+          </p>
+          <div class="hero-actions">
+            <a href="#backstory" class="btn btn-primary">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+              <span>Đọc Cốt Truyện Quá Khứ</span>
+            </a>
+            <a href="#guide" class="btn btn-secondary">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+              <span>Cách Bắt Đầu Chơi</span>
+            </a>
+          </div>
+          <div class="hero-tags" aria-label="Thể loại">
+            <span class="tag-pill">Drama</span>
+            <span class="tag-pill">Fantasy</span>
+            <span class="tag-pill">Adventure</span>
+            <span class="tag-pill">Romance</span>
+          </div>
+        </div>
+
+        <aside class="hero-quote-card" aria-label="Trích đoạn mở màn">
+          <div class="quote-label">Khoảnh Khắc Mở Màn</div>
+          <blockquote>
+            "Anh đã mù quáng vứt bỏ người duy nhất thật sự cầu nguyện cho mình. Xin em... hãy cho anh một cơ hội quay lại."
+          </blockquote>
+          <p style="margin:0 0 14px;font-size:0.9rem;color:var(--color-secondary)">
+            Trước mặt bạn là <strong>Elliott</strong> với thanh Thánh Kiếm đã tối xám. Sau lưng bạn chỉ vài chục bước chân là ánh đèn ấm từ xưởng rèn — nơi <strong>Gilbert</strong> đang chờ.
+          </p>
+          <div class="quote-meta">
+            <span>Nhân vật chính: Bạn</span>
+            <span>2 Ngã Rẽ · Tự Do Lựa Chọn</span>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- BACKSTORY -->
+    <section class="section" id="backstory">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-kicker">Biên Niên Sử Quá Khứ</div>
+          <h2>Từ Lá Đơn Ly Hôn Đến Ngưỡng Cửa Tuyết Bắc</h2>
+          <p>Toàn bộ câu chuyện nền dành cho bạn đọc trước khi bước vào thế giới — kể rõ hành trình từ Vương Đô cho đến đúng khoảnh khắc Elliott hối hận tìm về.</p>
+        </div>
+
+        <div class="reader-layout">
+          <div class="chapter-nav" id="chapterNav" role="tablist" aria-label="Danh sách chương cốt truyện"></div>
+          <article class="reader-article" id="chapterContent" aria-live="polite"></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHARACTERS -->
+    <section class="section section-alt" id="characters">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-kicker">Hồ Sơ Nhân Vật</div>
+          <h2>Những Con Người Giữa Ánh Sáng &amp; Bóng Tối</h2>
+          <p>Mỗi nhân vật đều có quá khứ, khuyết điểm, lịch trình riêng và chỉ biết những gì họ thực sự chứng kiến — không ai đọc được suy nghĩ trong lòng bạn.</p>
+        </div>
+
+        <div class="filter-bar" role="group" aria-label="Lọc nhân vật">
+          <button type="button" class="filter-btn active" data-filter="all">Tất cả (6)</button>
+          <button type="button" class="filter-btn" data-filter="main">Bộ Ba Trung Tâm</button>
+          <button type="button" class="filter-btn" data-filter="supporting">Thánh Nữ &amp; Tuyến Phụ</button>
+        </div>
+
+        <div class="characters-grid" id="charactersGrid"></div>
+      </div>
+    </section>
+
+    <!-- TWO BRANCHES -->
+    <section class="section" id="branches">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-kicker">Lựa Chọn Của Bạn</div>
+          <h2>Hai Ngã Rẽ Định Mệnh</h2>
+          <p>Cả hai con đường đều rộng mở công bằng — mỗi lựa chọn đều mang chiều sâu cảm xúc, thử thách và cái giá riêng.</p>
+        </div>
+
+        <div class="branches-grid">
+          <article class="branch-card branch-nam8">
+            <span class="char-role crimson">Ngã Rẽ 1 · Chuộc Lỗi &amp; Giằng Xé</span>
+            <h3>Quay Lại Với Elliott</h3>
+            <p style="margin:0;color:var(--color-secondary);font-size:0.94rem">Không phải sự tha thứ dễ dãi trong một câu nói, mà là hành trình đầy giằng xé để xem một kẻ từng phản bội có thực sự xứng đáng chuộc lỗi hay không.</p>
+            <ul class="branch-list">
+              <li>Elliott phải tự dứt bỏ danh vị giả tạo và đối diện sự sụp đổ của "Thánh Nữ" Emily tại Vương Đô.</li>
+              <li>Đối diện nỗi đau lặng lẽ đầy tự trọng của Gilbert khi bạn chọn quay về quá khứ.</li>
+              <li>Thử thách lớn nhất: Anh ta thực sự yêu con người bạn, hay chỉ cần ánh sáng thắp lại Thánh Kiếm?</li>
+            </ul>
+          </article>
+
+          <article class="branch-card branch-nam9">
+            <span class="char-role">Ngã Rẽ 2 · Chữa Lành &amp; Phiêu Lưu</span>
+            <h3>Từ Chối Elliott, Tiếp Tục Bên Gilbert</h3>
+            <p style="margin:0;color:var(--color-secondary);font-size:0.94rem">Khép lại quá khứ dứt khoát để bước tiếp cùng người đã trân trọng bạn từ khi bạn chẳng cần chứng minh điều gì.</p>
+            <ul class="branch-list">
+              <li>Tình cảm giữa bạn và Gilbert chín muồi tự nhiên giữa hành trình phương Bắc cùng Dolph &amp; Barbara.</li>
+              <li>Đồng hành với Hoàng thái tử Alexis &amp; Amanda vạch trần âm mưu Bất Tử Ma Thú của Công tước Jiemeld.</li>
+              <li>Elliott và Emily phải tự đối diện hậu quả thật sự của sự nông cạn nơi Vương Đô.</li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="branch-note">
+          <strong>Quyền tự do tuyệt đối:</strong> Câu chuyện không bao giờ ép bạn chọn A hay B. Bạn hoàn toàn có thể lưỡng lự, đặt điều kiện, thử thách cả hai, hoặc bước đi độc lập theo cảm xúc thật của mình ở từng lượt.
+        </div>
+      </div>
+    </section>
+
+    <!-- HTML PREVIEW -->
+    <section class="section section-alt" id="html-preview">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-kicker">Giao Diện Trong Truyện</div>
+          <h2>Xem Trước Các Thẻ Thông Báo Hệ Thống</h2>
+          <p>Những thẻ thông báo và sổ theo dõi sẽ xuất hiện ngay trong khung trò chuyện mỗi khi có bước ngoặt lớn hoặc khi bạn gõ lệnh.</p>
+        </div>
+
+        <div class="preview-tabs" id="previewTabs" role="tablist" aria-label="Mẫu thẻ thông báo"></div>
+        <div class="preview-stage" id="previewStage" aria-live="polite"></div>
+        <p class="preview-caption" id="previewCaption"></p>
+      </div>
+    </section>
+
+    <!-- GUIDE & PROMPTS -->
+    <section class="section" id="guide">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-kicker">Bắt Đầu Nhập Vai</div>
+          <h2>Hướng Dẫn Chơi &amp; Mẫu Sao Chép Nhanh</h2>
+          <p>Chỉ cần vài bước ngắn để vào truyện ngay, hoặc sao chép sẵn mẫu hồ sơ và lệnh Chuyển Sinh khi cuộc trò chuyện kéo dài.</p>
+        </div>
+
+        <div class="guide-grid">
+          <div class="step-card">
+            <span class="step-num">1</span>
+            <h3>Vào Truyện Ngay Hoặc Tùy Chỉnh</h3>
+            <p>Nhắn <code>Bắt đầu</code> để vào ngay với nhân vật mặc định <strong>Flora Cadila</strong>, hoặc sao chép mẫu <strong>Hồ Sơ Nhân Vật</strong> bên dưới để tự đặt tên và tính cách riêng.</p>
+          </div>
+          <div class="step-card">
+            <span class="step-num">2</span>
+            <h3>Nhập Vai Tự Do</h3>
+            <p>Cứ kể tự nhiên điều bạn làm và nói. Suy nghĩ riêng trong đầu bạn các nhân vật sẽ không biết; họ phản ứng hoàn toàn theo những gì họ thấy và nghe.</p>
+          </div>
+          <div class="step-card">
+            <span class="step-num">3</span>
+            <h3>Chuyển Phòng Chat Khi Chat Dài</h3>
+            <p>Sau 50–100+ lượt, dùng mẫu <strong>Chuyển Sinh (Phần 1 &amp; 2)</strong> bên dưới để sang phòng chat mới mà vẫn giữ trọn 100% ký ức và cảm xúc nhân vật.</p>
+          </div>
+        </div>
+
+        <div class="prompt-box">
+          <div class="prompt-toolbar">
+            <div class="prompt-tabs" id="promptTabs" role="tablist" aria-label="Chọn mẫu sao chép">
+              <button type="button" class="filter-btn active" data-prompt="profile">Hồ Sơ Nhân Vật</button>
+              <button type="button" class="filter-btn" data-prompt="transfer1">Chuyển Sinh · Phần 1</button>
+              <button type="button" class="filter-btn" data-prompt="transfer2">Chuyển Sinh · Phần 2</button>
+            </div>
+            <button type="button" class="btn btn-primary" id="copyPromptBtn">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              <span id="copyBtnLabel">Sao chép mẫu</span>
+            </button>
+          </div>
+          <pre class="prompt-code" id="promptCode"></pre>
+        </div>
+
+        <div class="commands-table-wrap">
+          <table class="commands-table">
+            <thead>
+              <tr>
+                <th>Lệnh Chat</th>
+                <th>Tác dụng</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><code>/status</code></td><td>Mở thẻ Hồ Sơ Nhân Vật, tâm cảnh và trạng thái Lời Cầu Nguyện.</td></tr>
+              <tr><td><code>/bonds</code></td><td>Mở Sổ Mối Quan Hệ (Elliott, Gilbert, Emily, đồng hành) và những điều họ đã biết.</td></tr>
+              <tr><td><code>/chronicle</code></td><td>Xem Biên Niên Sử các chặng đã đi qua, quyết định lớn và manh mối âm mưu.</td></tr>
+              <tr><td><code>/letter</code></td><td>Mở Thư Tay, Đơn Ly Hôn cũ, Cáo Thị Vương Đô hoặc Nhật Ký đóng dấu sáp.</td></tr>
+              <tr><td><code>/map</code></td><td>Xem Bản Đồ Vương Quốc và khoảng cách ngày đường giữa Vương Đô – Phương Bắc.</td></tr>
+              <tr><td><code>/tone nhẹ | vừa | nặng</code></td><td>Điều chỉnh độ nặng Drama &amp; ngược tâm (mặc định: <code>vừa</code>).</td></tr>
+              <tr><td><code>/length 1 | 2 | 3</code></td><td>Chỉnh độ dài mỗi lượt truyện (Gọn sắc · Cảnh nhỏ · Đại cảnh nhiều người).</td></tr>
+              <tr><td><code>/nsfw nhẹ | trung | nặng | off</code></td><td>Bật/tắt chế độ thân mật (mặc định: <strong>TẮT</strong>).</td></tr>
+              <tr><td><code>/tua [thời gian]</code> · <code>/recap</code> · <code>/gm [hỏi]</code></td><td>Tua nhanh chặng đường, tóm tắt tình hình hoặc hỏi riêng Người Dẫn Truyện.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p style="margin:0">Lời Cầu Nguyện Cuối Cùng — Trang đọc cốt truyện và hướng dẫn dành cho người chơi.</p>
+    </div>
+  </footer>
+
+  <script src="data/content.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
