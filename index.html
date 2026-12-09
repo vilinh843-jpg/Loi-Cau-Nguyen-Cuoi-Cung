@@ -8,7 +8,879 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Playfair+Display:ital,wght@0,600;0,700;1,400&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css" />
+  <style>
+:root {
+  --color-primary: #1C1917;
+  --color-on-primary: #FFFFFF;
+  --color-secondary: #44403C;
+  --color-muted: #78716C;
+  --color-accent: #A16207;
+  --color-accent-hover: #854D0E;
+  --color-accent-soft: #FEF9C3;
+  --color-accent-tint: #FFFBEB;
+  --color-bg: #FAFAF9;
+  --color-surface: #FFFFFF;
+  --color-surface-warm: #F5F5F4;
+  --color-border: #D6D3D1;
+  --color-border-soft: #E7E5E4;
+  --color-crimson: #DC2626;
+  --color-crimson-soft: #FEF2F2;
+  --color-ring: #A16207;
+
+  --font-heading: 'Playfair Display', 'Cambria', 'Times New Roman', serif;
+  --font-body: 'Inter', 'Segoe UI', 'Roboto', 'Noto Sans', sans-serif;
+  --font-mono: 'JetBrains Mono', 'Consolas', monospace;
+
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --shadow-sm: 0 1px 3px rgba(28, 25, 23, 0.06);
+  --shadow-md: 0 8px 24px rgba(28, 25, 23, 0.07);
+  --max-width: 1120px;
+  --transition: 200ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+body {
+  margin: 0;
+  background-color: var(--color-bg);
+  color: var(--color-primary);
+  font-family: var(--font-body);
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-ring);
+  outline-offset: 2px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  border: 0;
+}
+
+.container {
+  width: 100%;
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* Reading Progress Bar */
+.reading-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 0%;
+  height: 3px;
+  background: linear-gradient(90deg, var(--color-accent), #CA8A04);
+  z-index: 100;
+  transition: width 120ms linear;
+}
+
+/* Sticky Navigation */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba(250, 250, 249, 0.92);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--color-border-soft);
+}
+
+.nav-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 68px;
+  gap: 16px;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 1.15rem;
+  color: var(--color-primary);
+  letter-spacing: -0.01em;
+}
+
+.brand-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  background: var(--color-primary);
+  color: #FDE68A;
+  flex-shrink: 0;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.nav-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: var(--radius-sm);
+  font-size: 0.92rem;
+  font-weight: 500;
+  color: var(--color-secondary);
+  transition: background var(--transition), color var(--transition);
+}
+
+.nav-links a:hover,
+.nav-links a:focus-visible {
+  background: var(--color-surface-warm);
+  color: var(--color-primary);
+}
+
+.mobile-menu-btn {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+  color: var(--color-primary);
+}
+
+/* Hero Section */
+.hero {
+  position: relative;
+  padding: 72px 0 64px;
+  border-bottom: 1px solid var(--color-border-soft);
+  background:
+    radial-gradient(circle at 82% 18%, rgba(161, 98, 7, 0.08), transparent 45%),
+    radial-gradient(circle at 12% 85%, rgba(28, 25, 23, 0.04), transparent 45%),
+    var(--color-bg);
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1.25fr 0.75fr;
+  gap: 40px;
+  align-items: center;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: var(--color-accent-tint);
+  border: 1px solid #FDE68A;
+  color: var(--color-accent);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin-bottom: 18px;
+}
+
+.hero h1 {
+  font-family: var(--font-heading);
+  font-size: clamp(2.1rem, 4.2vw, 3.35rem);
+  line-height: 1.15;
+  margin: 0 0 14px;
+  color: var(--color-primary);
+  letter-spacing: -0.02em;
+}
+
+.hero-subtitle {
+  font-size: 1.05rem;
+  color: var(--color-secondary);
+  max-width: 58ch;
+  margin: 0 0 28px;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 46px;
+  padding: 0 22px;
+  border-radius: var(--radius-sm);
+  font-size: 0.94rem;
+  font-weight: 600;
+  border: 1px solid transparent;
+  transition: transform var(--transition), background var(--transition), border-color var(--transition), color var(--transition);
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+.btn-primary {
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+}
+
+.btn-primary:hover {
+  background: #292524;
+}
+
+.btn-secondary {
+  background: var(--color-surface);
+  color: var(--color-primary);
+  border-color: var(--color-border);
+}
+
+.btn-secondary:hover {
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+}
+
+.hero-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.tag-pill {
+  font-size: 0.8rem;
+  color: var(--color-secondary);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border-soft);
+  padding: 4px 11px;
+  border-radius: 999px;
+}
+
+.hero-quote-card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-top: 4px solid var(--color-accent);
+  border-radius: var(--radius-md);
+  padding: 28px;
+  box-shadow: var(--shadow-md);
+}
+
+.quote-label {
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+  margin-bottom: 12px;
+}
+
+.hero-quote-card blockquote {
+  margin: 0 0 18px;
+  font-family: var(--font-heading);
+  font-style: italic;
+  font-size: 1.18rem;
+  line-height: 1.65;
+  color: var(--color-primary);
+}
+
+.quote-meta {
+  padding-top: 14px;
+  border-top: 1px dashed var(--color-border);
+  font-size: 0.85rem;
+  color: var(--color-muted);
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+/* Section Layout */
+.section {
+  padding: 68px 0;
+  border-bottom: 1px solid var(--color-border-soft);
+}
+
+section[id] {
+  scroll-margin-top: 84px;
+}
+
+.section-alt {
+  background: var(--color-surface);
+}
+
+.section-header {
+  margin-bottom: 34px;
+  max-width: 68ch;
+}
+
+.section-kicker {
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+  margin-bottom: 8px;
+}
+
+.section-header h2 {
+  font-family: var(--font-heading);
+  font-size: clamp(1.65rem, 3vw, 2.25rem);
+  line-height: 1.2;
+  margin: 0 0 10px;
+}
+
+.section-header p {
+  margin: 0;
+  color: var(--color-secondary);
+}
+
+/* Backstory Editorial Reader */
+.reader-layout {
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  gap: 32px;
+  align-items: start;
+}
+
+.chapter-nav {
+  position: sticky;
+  top: 88px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.chapter-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  width: 100%;
+  min-height: 48px;
+  padding: 10px 14px;
+  border-radius: var(--radius-sm);
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--color-secondary);
+  transition: background var(--transition), border-color var(--transition), color var(--transition);
+}
+
+.chapter-btn:hover {
+  background: var(--color-surface-warm);
+  color: var(--color-primary);
+}
+
+.chapter-btn.active {
+  background: var(--color-surface);
+  border-color: var(--color-border);
+  border-left: 3px solid var(--color-accent);
+  color: var(--color-primary);
+  box-shadow: var(--shadow-sm);
+}
+
+.chapter-btn-num {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+}
+
+.chapter-btn-title {
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.reader-article {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border-soft);
+  border-radius: var(--radius-md);
+  padding: 36px 40px;
+  box-shadow: var(--shadow-sm);
+}
+
+.reader-chapter-meta {
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+  margin-bottom: 8px;
+}
+
+.reader-article h3 {
+  font-family: var(--font-heading);
+  font-size: 1.75rem;
+  line-height: 1.25;
+  margin: 0 0 20px;
+}
+
+.reader-body p {
+  font-size: 1.02rem;
+  line-height: 1.85;
+  color: var(--color-secondary);
+  max-width: 68ch;
+  margin: 0 0 16px;
+}
+
+.reader-body p:last-child {
+  margin-bottom: 0;
+}
+
+.reader-highlight {
+  margin: 22px 0;
+  padding: 16px 20px;
+  background: var(--color-accent-tint);
+  border-left: 3px solid var(--color-accent);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  color: var(--color-primary);
+  font-style: italic;
+}
+
+.reader-pager {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 28px;
+  padding-top: 20px;
+  border-top: 1px solid var(--color-border-soft);
+}
+
+/* Characters Grid */
+.filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 24px;
+}
+
+.filter-btn {
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: 999px;
+  border: 1px solid var(--color-border);
+  background: var(--color-bg);
+  color: var(--color-secondary);
+  font-size: 0.88rem;
+  font-weight: 600;
+  transition: all var(--transition);
+}
+
+.filter-btn:hover {
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+}
+
+.filter-btn.active {
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+  color: var(--color-on-primary);
+}
+
+.characters-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.char-card {
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
+}
+
+.char-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+  border-color: #A8A29E;
+}
+
+.char-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.char-role {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--color-accent-tint);
+  color: var(--color-accent);
+  border: 1px solid #FDE68A;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.char-role.crimson {
+  background: var(--color-crimson-soft);
+  color: #B91C1C;
+  border-color: #FECACA;
+}
+
+.char-card h3 {
+  font-family: var(--font-heading);
+  font-size: 1.35rem;
+  margin: 0;
+}
+
+.char-subtitle {
+  font-size: 0.86rem;
+  color: var(--color-muted);
+  margin: 2px 0 0;
+}
+
+.char-quote {
+  margin: 0;
+  padding-left: 12px;
+  border-left: 2px solid var(--color-accent);
+  font-style: italic;
+  font-size: 0.93rem;
+  color: var(--color-primary);
+}
+
+.char-desc {
+  margin: 0;
+  font-size: 0.93rem;
+  color: var(--color-secondary);
+}
+
+.char-state {
+  margin-top: auto;
+  padding-top: 12px;
+  border-top: 1px dashed var(--color-border);
+  font-size: 0.84rem;
+  color: var(--color-secondary);
+}
+
+.char-state strong {
+  color: var(--color-primary);
+}
+
+/* Two Branches Comparison */
+.branches-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.branch-card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.branch-card.branch-nam8 {
+  border-top: 4px solid var(--color-crimson);
+}
+
+.branch-card.branch-nam9 {
+  border-top: 4px solid var(--color-accent);
+}
+
+.branch-card h3 {
+  font-family: var(--font-heading);
+  font-size: 1.45rem;
+  margin: 0;
+}
+
+.branch-list {
+  margin: 0;
+  padding-left: 18px;
+  color: var(--color-secondary);
+  font-size: 0.94rem;
+}
+
+.branch-list li {
+  margin-bottom: 8px;
+}
+
+.branch-note {
+  margin-top: 20px;
+  padding: 16px 20px;
+  background: var(--color-surface);
+  border: 1px dashed var(--color-border);
+  border-radius: var(--radius-sm);
+  font-size: 0.92rem;
+  color: var(--color-secondary);
+}
+
+/* AI Studio HTML Preview Showcase */
+.preview-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.preview-stage {
+  background: #F3F1ED;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: 28px 20px;
+  min-height: 260px;
+}
+
+.preview-caption {
+  margin-top: 14px;
+  font-size: 0.86rem;
+  color: var(--color-muted);
+  text-align: center;
+}
+
+/* Guide & Prompt Copy Panel */
+.guide-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  margin-bottom: 32px;
+}
+
+.step-card {
+  background: var(--color-bg);
+  border: 1px solid var(--color-border-soft);
+  border-radius: var(--radius-md);
+  padding: 22px;
+}
+
+.step-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 999px;
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+  font-size: 0.82rem;
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+
+.step-card h3 {
+  font-size: 1.05rem;
+  margin: 0 0 8px;
+}
+
+.step-card p {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--color-secondary);
+}
+
+.prompt-box {
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+
+.prompt-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 12px 16px;
+  background: var(--color-surface-warm);
+  border-bottom: 1px solid var(--color-border-soft);
+}
+
+.prompt-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.prompt-code {
+  margin: 0;
+  padding: 20px;
+  max-height: 380px;
+  overflow: auto;
+  font-family: var(--font-mono);
+  font-size: 0.84rem;
+  line-height: 1.6;
+  color: var(--color-primary);
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.commands-table-wrap {
+  margin-top: 28px;
+  overflow-x: auto;
+  border: 1px solid var(--color-border-soft);
+  border-radius: var(--radius-md);
+}
+
+.commands-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+  background: var(--color-surface);
+}
+
+.commands-table th,
+.commands-table td {
+  text-align: left;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--color-border-soft);
+}
+
+.commands-table th {
+  background: var(--color-surface-warm);
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--color-secondary);
+}
+
+.commands-table code {
+  font-family: var(--font-mono);
+  font-size: 0.84rem;
+  padding: 2px 6px;
+  border-radius: 4px;
+  background: var(--color-accent-tint);
+  color: var(--color-accent);
+  font-weight: 600;
+}
+
+/* Footer */
+.site-footer {
+  padding: 36px 0;
+  font-size: 0.86rem;
+  color: var(--color-muted);
+  text-align: center;
+}
+
+/* Responsive */
+@media (max-width: 960px) {
+  .hero-grid,
+  .reader-layout,
+  .branches-grid,
+  .guide-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .chapter-nav {
+    position: static;
+    flex-direction: row;
+    overflow-x: auto;
+    padding-bottom: 6px;
+  }
+
+  .chapter-btn {
+    width: auto;
+    flex: 0 0 230px;
+    max-width: 78%;
+  }
+
+  .reader-article {
+    padding: 24px 20px;
+  }
+}
+
+@media (max-width: 720px) {
+  .characters-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .mobile-menu-btn {
+    display: inline-flex;
+  }
+
+  .nav-links {
+    display: none;
+    position: absolute;
+    top: 68px;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    align-items: stretch;
+    background: var(--color-surface);
+    border-bottom: 1px solid var(--color-border);
+    padding: 12px 20px;
+    box-shadow: var(--shadow-md);
+  }
+
+  .nav-links.open {
+    display: flex;
+  }
+}
+
+@media (max-width: 480px) {
+  .brand {
+    font-size: 1rem;
+    white-space: nowrap;
+  }
+
+  .char-top {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
+
+  </style>
 </head>
 <body>
   <div class="reading-progress" id="readingProgress" aria-hidden="true"></div>
@@ -247,7 +1119,470 @@
     </div>
   </footer>
 
-  <script src="data/content.js"></script>
-  <script src="app.js"></script>
+  <script>
+window.RP_CONTENT = {
+  backstoryChapters: [
+    {
+      id: "ch1",
+      num: "Chương I",
+      title: "Lời Thề Trước Nữ Thần & Những Đêm Cầu Nguyện",
+      paragraphs: [
+        "Thuở chưa ai biết đến danh xưng \"Thánh Kỵ Sĩ\", bạn (tên mặc định: Flora Cadila) và Elliott chỉ là một đôi vợ chồng bình thường giữa lòng Vương Đô. Anh là một hạ cấp kỵ sĩ chân chất, còn bạn là người vợ tảo tần gắn bó từ thuở hàn vi. Cả hai từng nắm tay nhau đứng trước tượng Nữ Thần, thề rằng dù giàu sang hay khốn khó cũng sẽ không bao giờ buông tay.",
+        "Rồi tai họa ập xuống biên giới phương Bắc. Những bầy Bất Tử Ma Thú (Undead Beasts) mang tử khí tràn ra khỏi màn tuyết, không một lưỡi thép thường nào chém đứt nổi. Triều đình gấp rút điều động kỵ sĩ đoàn ra tiền tuyến, và tên của Elliott nằm trong danh sách lên đường.",
+        "Từ ngày chồng rời Vương Đô, cuộc sống của bạn thu gọn lại thành hai việc: ban ngày nhận may vá, thêu thùa giữ cho căn nhà nhỏ luôn ấm lửa; sáng sớm và tối muộn lại lặng lẽ đến giáo đường, đan chặt hai bàn tay lạnh cóng và cầu nguyện cho Elliott bình an trở về."
+      ],
+      highlight: "Người đời không hề hay biết — và ngay cả chính bạn lúc ấy cũng chẳng nhận ra — chính những lời cầu nguyện vị tha, không chút vụ lợi mỗi ngày của bạn mới là nguồn cội duy nhất thắp sáng thanh Thánh Kiếm nơi phương Bắc."
+    },
+    {
+      id: "ch2",
+      num: "Chương II",
+      title: "Ngày Khải Hoàn & Lá Đơn Ly Hôn",
+      paragraphs: [
+        "Ngày đại quân khải hoàn trở về Vương Đô, chuông lớn vang rền khắp phố phường. Người chồng hạ cấp kỵ sĩ ngày nào nay khoác áo giáp trắng viền chỉ vàng, bên hông đeo thanh Thánh Kiếm tỏa ánh quang rực rỡ, được cả vương quốc tung hô là \"Thánh Kỵ Sĩ\".",
+        "Nhưng bước sóng đôi bên cạnh anh ta không phải là bạn. Đó là Emily — một nữ tu sĩ tập sự từng đi theo đội hậu cần ngoài chiến tuyến, người được đám đông và giới quý tộc tâng bốc là \"Thánh Nữ\" vì luôn đứng cạnh Elliott mỗi khi Thánh Kiếm tỏa sáng.",
+        "Bạn chưa kịp mừng rỡ vì chồng bình an trở về, Elliott đã đặt lên chiếc bàn gỗ quen thuộc một tờ giấy đã ký sẵn: Đơn Ly Hôn. Bị choáng ngợp bởi hào quang anh hùng và sự tung hô của Emily, anh ta nói rằng mình đã yêu người phụ nữ kề vai sát cánh ngoài chiến trường — còn bạn chỉ là \"người vợ vô dụng ở lại hậu phương, chỉ biết ngồi cầu nguyện\".",
+        "Bạn không khóc lóc níu kéo, cũng chẳng tranh cãi một lời. Bạn lặng lẽ đặt bút ký tên, trả lại quá khứ cho vị anh hùng, rồi rời khỏi Vương Đô mà không ngoái đầu lại."
+      ],
+      highlight: "Tờ đơn ly hôn đóng dấu sáp đỏ nằm lại trên bàn gỗ. Thứ anh ta vứt bỏ không chỉ là một người vợ — mà là toàn bộ nguồn sáng đã giữ mình sống sót qua chiến trường."
+    },
+    {
+      id: "ch3",
+      num: "Chương III",
+      title: "Hành Trình Phương Bắc & Người Thực Sự Nhìn Thấy Bạn",
+      paragraphs: [
+        "Rời xa những lời đàm tiếu nơi kinh thành, bạn đi về phương Bắc — nơi gió tuyết lạnh giá nhưng lòng người mộc mạc. Trên chặng đường mới, bạn gặp Gilbert: một cựu kỵ sĩ xuất sắc buộc phải giải ngũ vì vết thương nặng ở cánh tay thuận, đồng thời là em cùng cha khác mẹ của cựu Đoàn trưởng Kỵ sĩ đoàn Vương quốc.",
+        "Trái ngược hoàn toàn với vẻ hào nhoáng đổi thay của Elliott, Gilbert trầm tĩnh, chân thành và tinh tế đến từng điều nhỏ. Cùng với vợ chồng người thợ rèn già Dolph và pháp sư Barbara nơi thị trấn biên giới, anh đón bạn vào một mái nhà thật sự bình yên — nơi không ai gọi bạn là \"vô dụng\".",
+        "Cũng chính khi cầu nguyện để bảo vệ Gilbert và dân làng phương Bắc trước hiểm nguy, sức mạnh Chúc Phúc thực sự trong bạn đã thức tỉnh trực tiếp. Không còn phải mượn qua thanh kiếm của ai khác, ánh sáng dịu dàng từ lời cầu nguyện của bạn xua tan tử khí và chữa lành vết thương. Và trái tim từng rạn vỡ của bạn cũng dần ấm lại, nảy nở tình cảm sâu đậm bên Gilbert."
+      ],
+      highlight: "Lần đầu tiên sau nhiều năm, có người nhìn vào chính con người bạn — không phải để mượn ánh sáng từ bạn, mà để che gió tuyết cho bạn."
+    },
+    {
+      id: "ch4",
+      num: "Chương IV",
+      title: "Ánh Sáng Lụi Tàn Nơi Vương Đô",
+      paragraphs: [
+        "Trong khi bạn tìm thấy cuộc đời mới ở phương Bắc, mọi thứ tại Vương Đô lại bắt đầu sụp đổ ngay từ khoảnh khắc bạn rời đi. Không còn những lời cầu nguyện ngày đêm của bạn tiếp sức, thanh Thánh Kiếm bên hông Elliott bắt đầu mờ đục rồi tắt dần ánh sáng.",
+        "Ở bên cạnh anh ta, \"Thánh Nữ\" Emily cũng sớm lộ rõ bản chất thật: cô ta chưa bao giờ sở hữu phép màu nào cả. Quen được tung hô ngoài chiến tuyến, Emily nhanh chóng chán nản trước lễ nghi cung đình gò bó và trở nên cáu bẳn, nông cạn khi thấy hào quang của Elliott phai nhạt dần.",
+        "Mãi đến khi xâu chuỗi lại thời điểm Thánh Kiếm tắt sáng trùng khớp từng ngày với lúc lá đơn ly hôn được ký, Elliott mới bàng hoàng nhận ra chân tướng. Người duy nhất yêu anh ta khi anh ta chẳng có gì trong tay, người đã âm thầm cứu mạng anh ta bằng lời cầu nguyện mỗi đêm, chính là người vợ anh ta đã lạnh lùng ruồng bỏ."
+      ],
+      highlight: "Vứt bỏ lớp áo choàng hoa lệ của Vương Đô, Elliott mang theo thanh Thánh Kiếm nay chỉ còn là một thanh sắt tối xám, lặn lội ngược gió tuyết lên phương Bắc để tìm lại bạn."
+    },
+    {
+      id: "ch5",
+      num: "Chương V",
+      title: "Ngã Rẽ Định Mệnh — Câu Chuyện Bắt Đầu Tại Đây",
+      paragraphs: [
+        "Chiều muộn mùa đông, tuyết rơi lất phất trên con phố nhỏ trước xưởng rèn ấm áp của ông Dolph và bà Barbara. Ánh đèn vàng hắt ra từ ô cửa gỗ, nơi Gilbert chỉ cách bạn vài chục bước chân.",
+        "Và ngay trước ngưỡng cửa ấy, Elliott đứng đó — tiều tụy, vai áo phủ đầy tuyết đường dài, thanh Thánh Kiếm bên hông hoàn toàn tối xám. Trước mặt bạn, người đàn ông từng trao tờ đơn ly hôn cúi đầu thú nhận toàn bộ sự mù quáng của mình, và khẩn cầu bạn cho anh ta một cơ hội để quay lại.",
+        "Đây là khoảnh khắc câu chuyện chính thức trao quyền quyết định vào tay bạn: Quay lại với người chồng cũ đang hối hận, hay từ chối dứt khoát để tiếp tục nắm tay Gilbert bước tiếp — hay tự viết nên một con đường hoàn toàn của riêng mình."
+      ],
+      highlight: "Câu chuyện mở màn ngay tại khoảnh khắc này. Không nút chọn A/B gò bó — lời đáp đầu tiên là của chính bạn."
+    }
+  ],
+
+  characters: [
+    {
+      id: "user",
+      group: "main",
+      role: "Nhân Vật Của Bạn",
+      roleStyle: "",
+      name: "Flora Cadila",
+      subtitle: "Người Giữ Lời Cầu Nguyện · Có thể đổi tên",
+      quote: "\"Ta chưa từng cầu vinh hoa cho mình. Ta chỉ cầu người ta thương được bình an trở về.\"",
+      desc: "Từng bị chồng cũ và xã hội gọi là \"người vợ vô dụng chỉ biết cầu nguyện\". Sau khi lặng lẽ ký đơn ly hôn và rời Vương Đô, bạn khám phá ra Lời Cầu Nguyện vị tha của mình chính là nguồn cội của phép màu Chúc Phúc và tìm lại giá trị thật nơi phương Bắc.",
+      state: "Đang đứng tại Ngã Rẽ Định Mệnh trước xưởng rèn phương Bắc."
+    },
+    {
+      id: "elliott",
+      group: "main",
+      role: "Chồng Cũ · Thánh Kỵ Sĩ",
+      roleStyle: "crimson",
+      name: "Elliott",
+      subtitle: "Cựu \"Thánh Kỵ Sĩ\" · Kẻ Hối Hận Tìm Về",
+      quote: "\"Thanh kiếm này đã tắt sáng từ ngày em đi... Anh đã mù quáng vứt bỏ thứ quý giá nhất đời mình.\"",
+      desc: "Hạ cấp kỵ sĩ thuở hàn vi, trở thành anh hùng vương quốc rồi đánh mất bản thân trước hào quang và sự tung hô của Emily. Nay vỏ bọc sụp đổ, Thánh Kiếm tối xám, anh lặn lội lên phương Bắc trong nỗi hối hận tột cùng để xin một cơ hội quay lại — nhưng vẫn mang vết hằn mặc cảm và sự vụng về của kẻ từng phản bội.",
+      state: "Thánh Kiếm đã tắt sáng · Cầu xin cơ hội bắt đầu lại."
+    },
+    {
+      id: "gilbert",
+      group: "main",
+      role: "Người Đồng Hành",
+      roleStyle: "",
+      name: "Gilbert",
+      subtitle: "Cựu Kỵ Sĩ Phương Bắc · Chỗ Dựa Bình Yên",
+      quote: "\"Lời cầu nguyện của em chưa bao giờ vô ích. Nó đã cứu cả những người mà thanh kiếm này không thể với tới.\"",
+      desc: "Em cùng cha khác mẹ của cựu Đoàn trưởng Kỵ sĩ đoàn, buộc phải giải ngũ vì vết thương nặng ở cánh tay thuận. Điềm tĩnh, chân thành và tinh tế; anh trân trọng chính con người bạn chứ không lợi dụng phép màu. Tôn trọng tuyệt đối quyền tự quyết của bạn, dù trong lòng vẫn biết ghen ngầm và đau âm ỉ.",
+      state: "Đồng hành thân thiết · Tình cảm sâu đậm & bình yên."
+    },
+    {
+      id: "emily",
+      group: "supporting",
+      role: "\"Thánh Nữ\" Chiến Tuyến",
+      roleStyle: "crimson",
+      name: "Emily",
+      subtitle: "Nữ Tu Sĩ Được Vương Đô Tung Hô",
+      quote: "\"Ở kinh thành ngột ngạt này chẳng có ai tung hô như ngoài chiến tuyến cả... Tại sao thanh kiếm lại không sáng nữa?\"",
+      desc: "Vốn là nữ tu sĩ tập sự tình cờ ở bên Elliott lúc anh lập công nên được tâng bốc làm \"Thánh Nữ\". Nông cạn, thích hư danh; đang vỡ mộng giữa cung đình và sẵn sàng trở thành ngòi nổ sóng gió khi biết Elliott bỏ đi tìm vợ cũ.",
+      state: "Tại Vương Đô · Bất mãn và lo sợ mất hào quang."
+    },
+    {
+      id: "dolph_barbara",
+      group: "supporting",
+      role: "Đồng Hành Phương Bắc",
+      roleStyle: "",
+      name: "Ông Dolph & Bà Barbara",
+      subtitle: "Vợ Chồng Thợ Rèn & Pháp Sư Biên Giới",
+      quote: "\"Vào nhà uống chén trà nóng đi con gái. Gió tuyết ngoài kia không đáng để con phải đứng chịu lạnh.\"",
+      desc: "Thợ rèn già nóng tính mà nhân hậu cùng người vợ pháp sư sắc sảo, ấm áp. Xưởng rèn của họ là mái nhà bình yên đầu tiên đón bạn và Gilbert sau những tháng ngày sóng gió.",
+      state: "Tại xưởng rèn biên giới · Bảo vệ và ủng hộ bạn."
+    },
+    {
+      id: "politics",
+      group: "supporting",
+      role: "Chính Trị & Âm Mưu",
+      roleStyle: "",
+      name: "Thái Tử Alexis · Amanda · Công Tước Jiemeld",
+      subtitle: "Hai Đầu Chiến Tuyến Vương Quốc",
+      quote: "\"Ánh sáng giả tạo rồi sẽ tắt. Điều ta cần tìm ra là ai đang nuôi dưỡng bầy Bất Tử Ma Thú ngoài kia.\"",
+      desc: "Hoàng thái tử Alexis và vị hôn thê Amanda là phe chính nghĩa đang điều tra sự bất thường của Thánh Kiếm. Đối trọng trong bóng tối là Công tước Jiemeld — kẻ âm mưu lợi dụng danh vị anh hùng và làn sóng Bất Tử Ma Thú phương Bắc để thao túng triều chính.",
+      state: "Âm mưu phương Bắc đang âm thầm chuyển động."
+    }
+  ],
+
+  htmlPreviews: {
+    toast: {
+      label: "Thông Báo Bước Ngoặt (Tự động)",
+      caption: "Tự động xuất hiện cuối lượt mỗi khi xảy ra ngã rẽ định mệnh hoặc biến động lớn trong câu chuyện.",
+      html: `<div style="max-width:560px;margin:0 auto;background:#FAFAF9;border:1px solid #D6D3D1;border-left:4px solid #A16207;border-radius:8px;padding:16px 20px;font-family:'Segoe UI','Roboto','Noto Sans',sans-serif;color:#1C1917;box-shadow:0 2px 8px rgba(28,25,23,0.08)">
+  <div style="font-size:11px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:#A16207;margin-bottom:4px">THÔNG BÁO HỆ THỐNG · NGÃ RẼ ĐỊNH MỆNH</div>
+  <div style="font-family:'Cambria','Times New Roman',serif;font-size:19px;font-weight:700;color:#1C1917;margin:0 0 6px">Kẻ Từng Bỏ Rơi Đứng Trước Ngưỡng Cửa</div>
+  <p style="font-size:14px;line-height:1.6;color:#44403C;margin:0">Thánh Kiếm bên hông Elliott chỉ còn là thanh sắt mờ đục. Lần đầu tiên sau bao tháng xa cách, người đàn ông từng đưa đơn ly hôn đang đứng trước mặt bạn với đôi mắt đỏ hoe — trong khi ánh đèn ấm từ xưởng rèn nơi Gilbert đang chờ chỉ cách vài bước chân.</p>
+  <div style="margin-top:12px;padding-top:8px;border-top:1px dashed #D6D3D1;font-size:12px;color:#57534E;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><span>Ngã rẽ hiện tại: Chưa quyết định</span><span>Gõ /bonds để xem tâm trạng nhân vật</span></div>
+</div>`
+    },
+    bonds: {
+      label: "Lệnh /bonds (Sổ Mối Quan Hệ)",
+      caption: "Gõ /bonds trong chat để theo dõi trạng thái cảm xúc, độ tin cậy và những gì từng nhân vật đã biết.",
+      html: `<div style="max-width:580px;margin:0 auto;background:#FAFAF9;border:1px solid #D6D3D1;border-radius:10px;padding:18px 20px;font-family:'Segoe UI','Roboto','Noto Sans',sans-serif;color:#1C1917;box-shadow:0 2px 10px rgba(28,25,23,0.07)">
+  <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid #A16207;padding-bottom:8px;margin-bottom:14px">
+    <span style="font-family:'Cambria','Times New Roman',serif;font-size:18px;font-weight:700">Sổ Mối Quan Hệ · Khởi Đầu</span>
+    <span style="font-size:11px;font-weight:700;color:#A16207;text-transform:uppercase;letter-spacing:0.8px">Biên Niên Sử</span>
+  </div>
+  <div style="display:grid;gap:10px">
+    <div style="background:#FFFFFF;border:1px solid #E7E5E4;border-left:3px solid #DC2626;border-radius:6px;padding:12px 14px">
+      <div style="display:flex;justify-content:space-between;font-weight:700;font-size:14px"><span>Elliott (Chồng cũ)</span><span style="color:#DC2626;font-size:12px">Niềm tin: Vỡ vụn</span></div>
+      <div style="font-size:13px;color:#44403C;margin-top:4px">Tâm trạng: Hối hận tột cùng, tuyệt vọng tìm cách chuộc lỗi · Thánh Kiếm: Tối xám.</div>
+      <details style="margin-top:6px;font-size:12px;color:#57534E"><summary style="cursor:pointer;font-weight:600;color:#1C1917">Điều Elliott đã biết</summary><p style="margin:6px 0 0">Biết Thánh Kiếm tắt sáng từ ngày ly hôn; chưa biết sâu về tình cảm giữa bạn và Gilbert.</p></details>
+    </div>
+    <div style="background:#FFFFFF;border:1px solid #E7E5E4;border-left:3px solid #A16207;border-radius:6px;padding:12px 14px">
+      <div style="display:flex;justify-content:space-between;font-weight:700;font-size:14px"><span>Gilbert (Người đồng hành)</span><span style="color:#A16207;font-size:12px">Niềm tin: Vững chắc</span></div>
+      <div style="font-size:13px;color:#44403C;margin-top:4px">Tâm trạng: Ấm áp, đang chờ bạn bên xưởng rèn · Vừa thoáng thấy bóng người lạ ngoài phố tuyết.</div>
+      <details style="margin-top:6px;font-size:12px;color:#57534E"><summary style="cursor:pointer;font-weight:600;color:#1C1917">Điều Gilbert đã biết</summary><p style="margin:6px 0 0">Biết bạn từng bị chồng cũ ly hôn; chưa biết người đứng ngoài cửa tuyết chính là Elliott.</p></details>
+    </div>
+  </div>
+</div>`
+    },
+    letter: {
+      label: "Lệnh /letter (Đơn Ly Hôn & Thư Tay)",
+      caption: "Gõ /letter để mở lại các lá thư quan trọng, cáo thị Vương Đô hoặc lá Đơn Ly Hôn cũ đóng dấu sáp đỏ.",
+      html: `<div style="max-width:520px;margin:0 auto;background:#FFFDF7;border:1px solid #D6D3D1;border-radius:6px;padding:22px 26px;font-family:'Cambria','Times New Roman',serif;color:#1C1917;box-shadow:0 4px 14px rgba(28,25,23,0.08)">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+    <span style="font-size:12px;font-family:'Segoe UI',sans-serif;letter-spacing:1px;text-transform:uppercase;color:#78716C">Tài Liệu Lưu Trữ · Vương Đô</span>
+    <span style="display:inline-block;padding:3px 10px;border-radius:999px;background:#DC2626;color:#FFFFFF;font-family:'Segoe UI',sans-serif;font-size:11px;font-weight:700">Dấu Sáp Đỏ</span>
+  </div>
+  <div style="font-size:20px;font-weight:700;text-align:center;margin-bottom:12px;border-bottom:1px solid #E7E5E4;padding-bottom:8px">CHỨNG THƯ LY HÔN</div>
+  <p style="font-size:15px;line-height:1.7;margin:0 0 12px;color:#44403C">Nay xác nhận cuộc hôn nhân giữa Thánh Kỵ Sĩ <strong>Elliott</strong> và phu nhân <strong>Flora Cadila</strong> chính thức chấm dứt theo nguyện vọng đơn phương từ ngày đại quân khải hoàn trở về Vương Đô.</p>
+  <div style="font-size:13px;font-style:italic;color:#78716C;text-align:right">— Nét mực đã khô, góc giấy vẫn còn vương vết tuyết phương Bắc —</div>
+</div>`
+    },
+    status: {
+      label: "Lệnh /status (Hồ Sơ Nhân Vật)",
+      caption: "Gõ /status để xem hồ sơ nhân vật, tâm cảnh và trạng thái thức tỉnh của Lời Cầu Nguyện.",
+      html: `<div style="max-width:560px;margin:0 auto;background:#FAFAF9;border:1px solid #D6D3D1;border-top:4px solid #A16207;border-radius:8px;padding:18px 20px;font-family:'Segoe UI','Roboto','Noto Sans',sans-serif;color:#1C1917">
+  <div style="font-family:'Cambria','Times New Roman',serif;font-size:20px;font-weight:700;margin-bottom:4px">Flora Cadila</div>
+  <div style="font-size:12px;color:#A16207;font-weight:600;margin-bottom:14px">Người Giữ Lời Cầu Nguyện · Thị Trấn Biên Giới Phương Bắc</div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;font-size:13px">
+    <div style="background:#FFFFFF;border:1px solid #E7E5E4;border-radius:6px;padding:10px 12px"><div style="font-size:11px;color:#78716C;text-transform:uppercase">Tâm Cảnh</div><div style="font-weight:600;margin-top:2px">Bình yên nhưng cảnh giác</div></div>
+    <div style="background:#FFFFFF;border:1px solid #E7E5E4;border-radius:6px;padding:10px 12px"><div style="font-size:11px;color:#78716C;text-transform:uppercase">Lời Cầu Nguyện</div><div style="font-weight:600;color:#A16207;margin-top:2px">Thức tỉnh · Chúc Phúc</div></div>
+  </div>
+  <div style="margin-top:12px;font-size:13px;color:#44403C;background:#FFFFFF;border:1px solid #E7E5E4;border-radius:6px;padding:10px 12px"><strong>Vật kỷ niệm bên mình:</strong> Chiếc khăn len ấm Gilbert tặng, bản sao Đơn Ly Hôn cũ gấp gọn trong đáy túi.</div>
+</div>`
+    }
+  },
+
+  prompts: {
+    profile: `[HỒ SƠ NHÂN VẬT — BẮT ĐẦU CÂU CHUYỆN]
+- Tên nhân vật: Flora Cadila
+- Tuổi & Ngoại hình nổi bật: 22 tuổi, tóc nâu sáng buộc gọn, đôi mắt dịu ấm nhưng sâu lắng, khoác áo choàng len dày phương Bắc
+- Tính cách & Khẩu khí: Dịu dàng, giàu lòng tự trọng, nói năng từ tốn nhưng dứt khoát khi chạm giới hạn
+- Cảm xúc hiện tại với Elliott (chồng cũ): Tổn thương đã đóng vảy, cảnh giác và khó lòng tin tưởng dễ dàng
+- Cảm xúc hiện tại với Gilbert (người đồng hành): Trân trọng, ấm áp và đang dần rung động thật lòng
+- Hình thái Lời Cầu Nguyện: Ánh sáng vàng nhạt ấm áp như nắng sớm xua tan sương tuyết
+- Bí mật / Suy nghĩ giấu kín (nhân vật trong truyện không tự biết): Vẫn giữ bản sao lá đơn ly hôn ở đáy túi như lời nhắc không bao giờ đánh mất chính mình nữa.`,
+
+    transfer1: `(OOC: LỆNH CHUYỂN SINH — TỔNG KẾT TOÀN BỘ HỒ SƠ ĐỂ CHUYỂN PHÒNG CHAT MỚI)
+
+Hãy DỪNG CÂU CHUYỆN NGAY TẠI ĐÂY.
+- KHÔNG đẩy cốt truyện thêm, KHÔNG viết tiếp cảnh hay lời thoại mới.
+- KHÔNG dùng bất kỳ thẻ XML hay HTML nào trong bản tổng kết này (chỉ dùng văn bản thuần, đề mục và gạch đầu dòng rõ ràng).
+- TUYỆT ĐỐI KHÔNG tóm tắt qua loa và KHÔNG bịa thêm chi tiết chưa từng xảy ra. Nếu chưa chắc chắn, ghi thẳng là [Chưa rõ - cần người chơi bổ sung].
+
+Hãy viết bản HỒ SƠ CHUYỂN SINH đầy đủ, sắc nét theo đúng 9 MỤC:
+I. MỐC THỜI GIAN, ĐỊA ĐIỂM & KHÔNG KHÍ HIỆN TẠI
+II. HỒ SƠ NHÂN VẬT CHÍNH & TRẠNG THÁI TÂM CẢNH / LỜI CẦU NGUYỆN
+III. NGÃ RẼ TÌNH CẢM (ELLIOTT / GILBERT / TỰ DO) & TÌNH TRẠNG THÁNH KIẾM
+IV. BIÊN NIÊN SỬ DIỄN BIẾN CHI TIẾT THEO TỪNG CHẶNG
+V. HỒ SƠ CHI TIẾT TỪNG NHÂN VẬT (ELLIOTT, GILBERT, EMILY, DOLPH & BARBARA, ALEXIS...) KÈM PHẦN ĐÃ BIẾT vs CHƯA BIẾT
+VI. BIẾN ĐỘNG VƯƠNG QUỐC, TIN ĐỒN & ÂM MƯU PHƯƠNG BẮC
+VII. LỜI HỨA, THƯ TỪ & MÂU THUẪN CHƯA GIẢI QUYẾT
+VIII. KHUNG HÌNH ĐÓNG BĂNG CỦA CẢNH HIỆN TẠI (ĐẠO CỤ, VỊ TRÍ, 2-4 CÂU THOẠI CUỐI)
+IX. GHI CHÚ VĂN PHONG (/tone, /length, /nsfw) & THỎA THUẬN RIÊNG`,
+
+    transfer2: `(OOC: NẠP HỒ SƠ CHUYỂN SINH — TIẾP TỤC CÂU CHUYỆN TỪ PHÒNG CHAT CŨ)
+
+Dưới đây là toàn bộ HỒ SƠ CHUYỂN SINH 9 mục từ phòng chat trước. Hãy xử lý theo đúng 5 yêu cầu bắt buộc:
+1. Ghi nhận toàn bộ thông tin bên dưới là CHÂN LÝ TUYỆT ĐỐI — cấm tự sửa, cấm xóa sự kiện đã qua và cấm làm lệch hướng tình cảm.
+2. Tuân thủ nghiêm ngặt ranh giới thông tin theo đúng Mục V: từng nhân vật chỉ biết phần ĐÃ BIẾT, tuyệt đối không biết phần CHƯA BIẾT.
+3. Giữ nguyên tính cách, khẩu khí, cảm xúc và lịch trình độc lập của từng nhân vật; giữ nguyên quy tắc nhập vai (cấm cướp thoại, cấm hỏi chọn A/B cuối lượt).
+4. Khôi phục chính xác trạng thái hiện tại vào khối trạng thái cuối lượt.
+5. Tóm tắt nối nhịp gọn trong 2–3 câu ngay tại KHUNG HÌNH ĐÓNG BĂNG (Mục VIII), rồi tiếp tục câu chuyện tự nhiên ngay từ đúng khoảnh khắc đó.
+
+--- BẮT ĐẦU HỒ SƠ CHUYỂN SINH ---
+
+[Dán bản Hồ Sơ 9 mục từ phòng chat cũ vào đây]
+
+--- KẾT THÚC HỒ SƠ CHUYỂN SINH ---`
+  }
+};
+
+  </script>
+  <script>
+(function () {
+  "use strict";
+
+  const data = window.RP_CONTENT;
+  if (!data) return;
+
+  // Reading progress bar
+  const progressBar = document.getElementById("readingProgress");
+  window.addEventListener("scroll", function () {
+    const scrollTop = window.scrollY || document.documentElement.scrollTop;
+    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    const pct = docHeight > 0 ? Math.min(100, (scrollTop / docHeight) * 100) : 0;
+    if (progressBar) progressBar.style.width = pct + "%";
+  }, { passive: true });
+
+  // Mobile nav toggle
+  const menuBtn = document.getElementById("mobileMenuBtn");
+  const navList = document.getElementById("primaryNav");
+  if (menuBtn && navList) {
+    menuBtn.addEventListener("click", function () {
+      const isOpen = navList.classList.toggle("open");
+      menuBtn.setAttribute("aria-expanded", String(isOpen));
+    });
+    navList.querySelectorAll("a").forEach(function (link) {
+      link.addEventListener("click", function () {
+        navList.classList.remove("open");
+        menuBtn.setAttribute("aria-expanded", "false");
+      });
+    });
+  }
+
+  // Backstory chapter reader
+  const chapterNav = document.getElementById("chapterNav");
+  const chapterContent = document.getElementById("chapterContent");
+  let currentChapterIndex = 0;
+
+  function buildChapterNav() {
+    if (!chapterNav) return;
+    chapterNav.innerHTML = data.backstoryChapters.map(function (item, idx) {
+      return (
+        '<button type="button" class="chapter-btn" role="tab" aria-selected="false" data-ch="' + idx + '">' +
+        '<span class="chapter-btn-num">' + item.num + '</span>' +
+        '<span class="chapter-btn-title">' + item.title + '</span>' +
+        '</button>'
+      );
+    }).join("");
+
+    chapterNav.querySelectorAll(".chapter-btn").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        renderChapter(Number(btn.getAttribute("data-ch")));
+      });
+    });
+  }
+
+  function renderChapter(index) {
+    currentChapterIndex = index;
+    const chapters = data.backstoryChapters;
+    const ch = chapters[index];
+
+    if (chapterNav) {
+      chapterNav.querySelectorAll(".chapter-btn").forEach(function (btn, idx) {
+        const isActive = idx === index;
+        btn.classList.toggle("active", isActive);
+        btn.setAttribute("aria-selected", String(isActive));
+      });
+    }
+
+    if (chapterContent && ch) {
+      const paragraphsHtml = ch.paragraphs.map(function (p) {
+        return "<p>" + p + "</p>";
+      }).join("");
+
+      const prevDisabled = index === 0 ? " disabled style='opacity:0.45;pointer-events:none'" : "";
+      const nextDisabled = index === chapters.length - 1 ? " disabled style='opacity:0.45;pointer-events:none'" : "";
+
+      chapterContent.innerHTML =
+        '<div class="reader-chapter-meta">' + ch.num + ' / ' + chapters.length + '</div>' +
+        '<h3>' + ch.title + '</h3>' +
+        '<div class="reader-body">' + paragraphsHtml + '</div>' +
+        '<div class="reader-highlight">' + ch.highlight + '</div>' +
+        '<div class="reader-pager">' +
+        '<button type="button" class="btn btn-secondary" id="prevChapterBtn"' + prevDisabled + '>Chương trước</button>' +
+        '<button type="button" class="btn btn-primary" id="nextChapterBtn"' + nextDisabled + '>Chương tiếp theo</button>' +
+        '</div>';
+
+      const prevBtn = document.getElementById("prevChapterBtn");
+      const nextBtn = document.getElementById("nextChapterBtn");
+      if (prevBtn && index > 0) {
+        prevBtn.addEventListener("click", function () { renderChapter(index - 1); });
+      }
+      if (nextBtn && index < chapters.length - 1) {
+        nextBtn.addEventListener("click", function () { renderChapter(index + 1); });
+      }
+    }
+  }
+
+  // Characters filter & render
+  const charactersGrid = document.getElementById("charactersGrid");
+  const filterBtns = document.querySelectorAll("#characters .filter-btn");
+
+  function renderCharacters(filter) {
+    if (!charactersGrid) return;
+    const list = data.characters.filter(function (c) {
+      return filter === "all" || c.group === filter;
+    });
+
+    charactersGrid.innerHTML = list.map(function (c) {
+      const roleClass = c.roleStyle ? " " + c.roleStyle : "";
+      return (
+        '<article class="char-card">' +
+        '<div class="char-top">' +
+        '<div><h3>' + c.name + '</h3><p class="char-subtitle">' + c.subtitle + '</p></div>' +
+        '<span class="char-role' + roleClass + '">' + c.role + '</span>' +
+        '</div>' +
+        '<p class="char-quote">' + c.quote + '</p>' +
+        '<p class="char-desc">' + c.desc + '</p>' +
+        '<div class="char-state"><strong>Trạng thái mở màn:</strong> ' + c.state + '</div>' +
+        '</article>'
+      );
+    }).join("");
+  }
+
+  filterBtns.forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      filterBtns.forEach(function (b) { b.classList.remove("active"); });
+      btn.classList.add("active");
+      renderCharacters(btn.getAttribute("data-filter"));
+    });
+  });
+
+  // AI Studio HTML Preview Tabs
+  const previewTabs = document.getElementById("previewTabs");
+  const previewStage = document.getElementById("previewStage");
+  const previewCaption = document.getElementById("previewCaption");
+  const previewKeys = Object.keys(data.htmlPreviews);
+
+  function buildPreviewTabs() {
+    if (!previewTabs) return;
+    previewTabs.innerHTML = previewKeys.map(function (k) {
+      return '<button type="button" class="filter-btn" role="tab" aria-selected="false" data-preview="' + k + '">' + data.htmlPreviews[k].label + '</button>';
+    }).join("");
+
+    previewTabs.querySelectorAll("button").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        renderPreview(btn.getAttribute("data-preview"));
+      });
+    });
+  }
+
+  function renderPreview(key) {
+    const item = data.htmlPreviews[key];
+    if (!item) return;
+
+    if (previewTabs) {
+      previewTabs.querySelectorAll("button").forEach(function (btn) {
+        const isActive = btn.getAttribute("data-preview") === key;
+        btn.classList.toggle("active", isActive);
+        btn.setAttribute("aria-selected", String(isActive));
+      });
+    }
+
+    if (previewStage) previewStage.innerHTML = item.html;
+    if (previewCaption) previewCaption.textContent = item.caption;
+  }
+
+  // Prompt Copy Box
+  const promptTabs = document.querySelectorAll("#promptTabs button");
+  const promptCode = document.getElementById("promptCode");
+  const copyBtn = document.getElementById("copyPromptBtn");
+  const copyBtnLabel = document.getElementById("copyBtnLabel");
+  let activePromptKey = "profile";
+
+  function renderPrompt(key) {
+    activePromptKey = key;
+    if (promptCode) promptCode.textContent = data.prompts[key] || "";
+  }
+
+  promptTabs.forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      promptTabs.forEach(function (b) { b.classList.remove("active"); });
+      btn.classList.add("active");
+      renderPrompt(btn.getAttribute("data-prompt"));
+    });
+  });
+
+  if (copyBtn) {
+    copyBtn.addEventListener("click", function () {
+      const text = data.prompts[activePromptKey] || "";
+      const finishCopy = function () {
+        if (copyBtnLabel) copyBtnLabel.textContent = "Đã sao chép!";
+        setTimeout(function () {
+          if (copyBtnLabel) copyBtnLabel.textContent = "Sao chép mẫu";
+        }, 1800);
+      };
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(finishCopy).catch(function () {
+          fallbackCopy(text, finishCopy);
+        });
+      } else {
+        fallbackCopy(text, finishCopy);
+      }
+    });
+  }
+
+  function fallbackCopy(text, cb) {
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    ta.style.position = "fixed";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand("copy"); } catch (e) { /* ignore */ }
+    document.body.removeChild(ta);
+    cb();
+  }
+
+  // Initialize
+  buildChapterNav();
+  renderChapter(0);
+  renderCharacters("all");
+  buildPreviewTabs();
+  renderPreview("toast");
+  renderPrompt("profile");
+})();
+
+  </script>
 </body>
 </html>
